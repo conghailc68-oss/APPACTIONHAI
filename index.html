@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<meta name="theme-color" content="#0d0a05"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>Cửa Hàng AI - Công Hải | Lào Cai</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#f5c842;
+  --gold2:#e8a820;
+  --red:#e03c2f;
+  --red2:#b52e24;
+  --dark:#0d0a05;
+  --dark2:#181208;
+  --dark3:#221a08;
+  --card:#1e1608;
+  --card2:#2a2010;
+  --border:rgba(245,200,66,.18);
+  --border2:rgba(245,200,66,.35);
+  --text:#f5ead8;
+  --text2:#c8b890;
+  --text3:#7a6840;
+  --success:#3ecf8e;
+  --radius:14px;
+  --shadow:0 8px 40px rgba(245,200,66,.12);
+}
+body{font-family:'Lexend',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+/* Prevent iOS zoom on input focus */
+input,textarea,select{font-size:16px!important}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* GRAIN OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4;pointer-events:none;z-index:0}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(24px);background:rgba(13,10,5,.9);border-bottom:1px solid var(--border);transition:.3s}
+.header-inner{max-width:1200px;margin:auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:16px}
+.logo{font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;letter-spacing:.3px;text-shadow:0 0 20px rgba(245,200,66,.4)}
+.logo span{font-size:.75rem;background:var(--red);color:#fff;padding:2px 8px;border-radius:100px;font-family:'Lexend',sans-serif;font-weight:700;letter-spacing:.5px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{color:var(--text2);font-size:.85rem;font-weight:500;padding:8px 14px;border-radius:8px;text-decoration:none;transition:.2s}
+.nav a:hover{color:var(--gold);background:rgba(245,200,66,.08)}
+.nav-btns{display:flex;gap:8px;margin-left:12px}
+.btn-gold{padding:9px 22px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--dark);font-size:.85rem;font-weight:800;cursor:pointer;text-decoration:none;transition:.2s;font-family:'Lexend',sans-serif;letter-spacing:.3px}
+.btn-gold:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,200,66,.35)}
+.btn-outline{padding:9px 22px;border:1px solid var(--border2);border-radius:8px;background:transparent;color:var(--gold);font-size:.85rem;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s;font-family:'Lexend',sans-serif}
+.btn-outline:hover{background:rgba(245,200,66,.08)}
+
+/* HERO */
+.hero{padding:130px 24px 70px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(245,200,66,.08) 0%,transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-80px;right:-80px;width:500px;height:400px;background:radial-gradient(ellipse,rgba(224,60,47,.07) 0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.3);border-radius:100px;padding:6px 18px;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:24px;position:relative;z-index:1;letter-spacing:.5px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block;animation:pulse 1.5s infinite}
+.hero h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3.8rem);font-weight:900;line-height:1.1;position:relative;z-index:1;margin-bottom:20px;letter-spacing:-.5px}
+.hero h1 .g{background:linear-gradient(135deg,var(--gold) 0%,#fffbe0 40%,var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .r{color:var(--red)}
+.hero-sub{font-size:1rem;color:var(--text2);max-width:580px;margin:0 auto 36px;line-height:1.75;position:relative;z-index:1}
+.hero-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:56px}
+.hero-cta .btn-big{padding:14px 36px;font-size:1rem;border-radius:10px}
+.hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;position:relative;z-index:1}
+.stat{text-align:center}
+.stat-num{font-family:'Baloo 2',cursive;font-size:1.7rem;font-weight:900;color:var(--gold)}
+.stat-label{font-size:.75rem;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.8px}
+
+/* DIVIDER */
+.divider{max-width:1200px;margin:0 auto;padding:0 24px}
+.divider hr{border:none;border-top:1px solid var(--border)}
+
+/* SECTION HEADER */
+.section-header{text-align:center;margin-bottom:36px;padding-top:8px}
+.section-tag{display:inline-block;background:rgba(245,200,66,.12);border:1px solid var(--border2);color:var(--gold);font-size:.72rem;font-weight:700;padding:4px 14px;border-radius:100px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.section-header h2{font-family:'Baloo 2',cursive;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:8px}
+.section-header p{color:var(--text2);font-size:.88rem}
+
+/* STEPS */
+.steps-section{padding:50px 24px 40px;max-width:1200px;margin:auto}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;transition:.3s}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.step-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:var(--shadow)}
+.step-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;color:var(--dark);margin-bottom:14px}
+.step-card h3{font-size:.95rem;font-weight:700;margin-bottom:7px;color:var(--gold)}
+.step-card p{font-size:.82rem;color:var(--text2);line-height:1.65}
+
+/* PRODUCTS SECTION */
+.products-section{padding:40px 24px 60px;max-width:1200px;margin:auto}
+
+/* FILTER */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:24px}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.filter-tab{padding:7px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:.8rem;font-weight:600;cursor:pointer;font-family:'Lexend',sans-serif;transition:.2s}
+.filter-tab.active,.filter-tab:hover{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent;color:var(--dark)}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.3s;position:relative;cursor:pointer}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(245,200,66,.14);border-color:var(--border2)}
+.product-card.hot::after{content:'🔥 Hot';position:absolute;top:12px;right:12px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:100px}
+.product-card.new::after{content:'✨ Mới';position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:100px}
+.product-header{padding:20px 20px 0;display:flex;align-items:center;gap:14px}
+.product-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.product-name{font-size:.98rem;font-weight:700;margin-bottom:3px;color:var(--text)}
+.product-tag{font-size:.7rem;color:var(--text3);background:var(--dark3);padding:2px 8px;border-radius:4px;display:inline-block;font-weight:600;letter-spacing:.3px}
+.product-body{padding:14px 20px}
+.product-desc{font-size:.8rem;color:var(--text2);line-height:1.65;margin-bottom:14px}
+.product-features{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.feature{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text2)}
+.feature::before{content:'◆';color:var(--gold);font-size:.55rem;flex-shrink:0}
+.product-footer{padding:0 20px 18px;display:flex;align-items:center;justify-content:space-between}
+.price-old{font-size:.75rem;color:var(--text3);text-decoration:line-through}
+.price-new{font-size:1.2rem;font-weight:900;color:var(--gold);font-family:'Baloo 2',cursive}
+.price-period{font-size:.72rem;color:var(--text3)}
+.buy-btn{padding:8px 18px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:8px;color:var(--dark);font-size:.82rem;font-weight:800;cursor:pointer;font-family:'Lexend',sans-serif;transition:.2s;letter-spacing:.2px}
+.buy-btn:hover{opacity:.85;transform:scale(1.03)}
+
+/* CONTACT */
+.contact-section{padding:40px 24px 60px;max-width:1200px;margin:auto}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:.3s;position:relative;overflow:hidden}
+.contact-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.contact-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.contact-icon{font-size:1.9rem;margin-bottom:12px}
+.contact-card h3{font-size:.95rem;font-weight:700;margin-bottom:3px;color:var(--gold)}
+.contact-card .sub{font-size:.8rem;color:var(--text2);font-weight:600;margin-bottom:8px}
+.contact-card p{font-size:.78rem;color:var(--text2);line-height:1.55;margin-bottom:16px}
+.contact-btn{display:inline-block;padding:9px 18px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;color:var(--dark);font-size:.8rem;font-weight:800;text-decoration:none;transition:.2s;font-family:'Lexend',sans-serif}
+.contact-btn:hover{opacity:.85}
+.contact-btn.outline{background:transparent;border:1px solid var(--border2);color:var(--gold)}
+.contact-btn.outline:hover{background:rgba(245,200,66,.08)}
+
+/* QR SECTION */
+.qr-section{padding:30px 24px 60px;max-width:700px;margin:auto;text-align:center}
+.qr-box{background:var(--card);border:2px solid var(--border2);border-radius:20px;padding:36px;position:relative;overflow:hidden}
+.qr-box::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(245,200,66,.07),transparent 60%)}
+.qr-title{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:var(--gold);margin-bottom:8px}
+.qr-sub{font-size:.83rem;color:var(--text2);margin-bottom:24px;line-height:1.6}
+.qr-placeholder{width:180px;height:180px;background:var(--dark3);border:2px dashed var(--border2);border-radius:14px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--text3);flex-direction:column;gap:8px}
+.qr-placeholder span{font-size:2rem}
+.qr-info{display:flex;flex-direction:column;gap:6px;font-size:.82rem;background:var(--dark3);border-radius:10px;padding:14px 20px;text-align:left;border:1px solid var(--border)}
+.qr-row{display:flex;justify-content:space-between;gap:16px}
+.qr-row .lbl{color:var(--text3)}
+.qr-row .val{color:var(--text);font-weight:700}
+
+/* CHAT WIDGET */
+.chat-widget{position:fixed;bottom:24px;right:24px;z-index:200}
+.chat-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 20px rgba(245,200,66,.4);transition:.2s;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chat-btn:hover{transform:scale(1.1)!important;animation:none}
+.chat-popup{display:none;position:absolute;bottom:68px;right:0;width:320px;background:var(--card2);border:1px solid var(--border2);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.5);overflow:hidden;animation:popIn .25s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.chat-popup.open{display:flex;flex-direction:column}
+.chat-head{background:linear-gradient(135deg,var(--dark3),var(--card));border-bottom:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.chat-head .info strong{font-size:.88rem;font-weight:700;color:var(--gold);display:block}
+.chat-head .info span{font-size:.72rem;color:var(--success);display:flex;align-items:center;gap:4px}
+.chat-head .info span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--success);display:inline-block}
+.chat-close{margin-left:auto;background:transparent;border:none;color:var(--text3);font-size:1rem;cursor:pointer;padding:4px;transition:.2s}
+.chat-close:hover{color:var(--text)}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:220px;min-height:120px}
+.chat-msgs::-webkit-scrollbar{width:3px}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border)}
+.msg{max-width:88%;font-size:.8rem;line-height:1.55;padding:8px 12px;border-radius:12px;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{background:var(--dark3);color:var(--text);border-bottom-left-radius:3px;align-self:flex-start;border:1px solid var(--border)}
+.msg.user{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--dark);font-weight:600;border-bottom-right-radius:3px;align-self:flex-end}
+.chat-input-row{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.chat-input{flex:1;background:var(--dark3);border:1px solid var(--border);border-radius:9px;padding:9px 12px;color:var(--text);font-size:.8rem;font-family:'Lexend',sans-serif;outline:none;transition:.2s}
+.chat-input:focus{border-color:var(--gold)}
+.chat-input::placeholder{color:var(--text3)}
+.chat-send{padding:9px 14px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:9px;color:var(--dark);font-size:.85rem;cursor:pointer;font-weight:700;transition:.2s}
+.chat-send:hover{opacity:.85}
+.chat-shortcuts{padding:4px 12px 10px;display:flex;gap:6px;flex-wrap:wrap}
+.shortcut{font-size:.7rem;background:var(--dark3);border:1px solid var(--border);border-radius:100px;padding:4px 10px;color:var(--text2);cursor:pointer;transition:.2s;white-space:nowrap}
+.shortcut:hover{border-color:var(--gold);color:var(--gold)}
+
+/* FLOAT ZALO */
+.float-zalo{position:fixed;bottom:24px;left:24px;z-index:150;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0068ff,#005be0);border:none;border-radius:100px;padding:11px 20px;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;font-family:'Lexend',sans-serif;box-shadow:0 6px 24px rgba(0,104,255,.35);animation:bounce 2s ease-in-out infinite}
+.float-zalo:hover{animation:none;transform:scale(1.04)}
+
+/* NOTIF */
+.notif{position:fixed;bottom:88px;left:24px;z-index:151;background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:12px 14px;font-size:.78rem;display:flex;align-items:center;gap:10px;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;animation:fadeUp .3s ease}
+.notif-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:300;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card2);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border)}
+.modal-header{padding:24px 24px 0;display:flex;align-items:center;gap:14px}
+.modal-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;background:var(--dark3);border:1px solid var(--border2)}
+.modal-title{font-size:1.1rem;font-weight:800;color:var(--gold)}
+.modal-sub{font-size:.78rem;color:var(--text3);margin-top:2px}
+.modal-close{margin-left:auto;background:var(--dark3);border:1px solid var(--border);border-radius:8px;width:32px;height:32px;color:var(--text2);font-size:1rem;cursor:pointer;transition:.2s}
+.modal-close:hover{color:var(--gold);border-color:var(--border2)}
+.modal-body{padding:20px 24px}
+.plan-list{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.plan-item{border:1px solid var(--border);border-radius:11px;padding:13px 15px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:12px}
+.plan-item:hover,.plan-item.selected{border-color:var(--gold);background:rgba(245,200,66,.07)}
+.plan-radio{width:17px;height:17px;border-radius:50%;border:2px solid var(--text3);flex-shrink:0;transition:.2s;display:flex;align-items:center;justify-content:center}
+.plan-item.selected .plan-radio{border-color:var(--gold);background:var(--gold)}
+.plan-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--dark);opacity:0;transition:.2s}
+.plan-item.selected .plan-radio::after{opacity:1}
+.plan-info{flex:1}
+.plan-name{font-size:.88rem;font-weight:700;color:var(--text)}
+.plan-detail{font-size:.73rem;color:var(--text2);margin-top:2px}
+.plan-price .p-new{font-size:1rem;font-weight:900;color:var(--gold);font-family:'Baloo 2',cursive}
+.plan-price .p-old{font-size:.7rem;color:var(--text3);text-decoration:line-through}
+.step-tabs{display:flex;gap:6px;margin-bottom:18px}
+.step-tab{flex:1;height:3px;border-radius:2px;background:var(--dark3)}
+.step-tab.done{background:var(--gold2)}
+.step-tab.active{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.input-group{margin-bottom:13px}
+.input-group label{display:block;font-size:.78rem;font-weight:600;color:var(--text2);margin-bottom:5px;letter-spacing:.2px}
+.input-group input,.input-group textarea,.input-group select{width:100%;padding:10px 13px;background:var(--dark3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.83rem;font-family:'Lexend',sans-serif;outline:none;transition:.2s}
+.input-group input:focus{border-color:var(--gold)}
+.input-group input::placeholder{color:var(--text3)}
+.req{color:var(--red)}
+.order-summary{background:var(--dark3);border-radius:10px;padding:13px;margin-bottom:14px;font-size:.8rem;border:1px solid var(--border)}
+.order-row{display:flex;justify-content:space-between;padding:4px 0;color:var(--text2)}
+.order-row.total{font-weight:800;color:var(--gold);border-top:1px solid var(--border);padding-top:8px;margin-top:4px;font-size:.88rem}
+.modal-footer{padding:0 24px 22px}
+.full-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:10px;color:var(--dark);font-size:.92rem;font-weight:900;cursor:pointer;font-family:'Lexend',sans-serif;transition:.2s;letter-spacing:.3px}
+.full-btn:hover{opacity:.9}
+.back-btn{width:100%;padding:10px;background:transparent;border:1px solid var(--border);border-radius:9px;color:var(--text2);cursor:pointer;font-family:'Lexend',sans-serif;font-size:.83rem;margin-top:7px;transition:.2s}
+.back-btn:hover{border-color:var(--border2);color:var(--text)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:96px;background:var(--card2);border:1px solid var(--success);border-radius:10px;padding:11px 18px;font-size:.82rem;font-weight:600;color:var(--success);z-index:999;animation:fadeUp .3s ease;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:48px 24px 28px;margin-top:20px}
+.footer-inner{max-width:1200px;margin:auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:36px;margin-bottom:36px}
+.footer-brand .logo{display:inline-block;margin-bottom:12px}
+.footer-brand p{font-size:.8rem;color:var(--text2);line-height:1.65;margin-bottom:14px}
+.footer-tags{display:flex;gap:7px;flex-wrap:wrap}
+.footer-tag{font-size:.7rem;background:var(--dark3);border:1px solid var(--border);border-radius:5px;padding:3px 9px;color:var(--text3)}
+.footer-col h4{font-size:.83rem;font-weight:800;margin-bottom:13px;color:var(--gold);letter-spacing:.3px;text-transform:uppercase}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{font-size:.78rem;color:var(--text2);text-decoration:none;transition:.2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-col ul li span{font-size:.78rem;color:var(--text2)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;text-align:center;font-size:.75rem;color:var(--text3)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+@media(max-width:768px){
+  /* HEADER */
+  .header-inner{padding:0 16px;height:58px}
+  .logo{font-size:1.05rem;gap:6px}
+  .nav a{display:none}
+  .nav-btns{gap:6px;margin-left:8px}
+  .btn-gold,.btn-outline{padding:7px 13px;font-size:.78rem}
+
+  /* HERO */
+  .hero{padding:90px 16px 50px}
+  .hero h1{font-size:1.75rem;line-height:1.15;letter-spacing:-.3px}
+  .hero-sub{font-size:.88rem;margin-bottom:28px;padding:0 4px}
+  .hero-cta{flex-direction:column;gap:10px;align-items:stretch;padding:0 8px}
+  .hero-cta .btn-big{padding:14px 20px;font-size:.95rem;text-align:center;border-radius:12px}
+  .hero-stats{gap:24px;margin-top:8px}
+  .stat-num{font-size:1.45rem}
+  .stat-label{font-size:.68rem}
+
+  /* STEPS */
+  .steps-section{padding:36px 16px 30px}
+  .steps-grid{grid-template-columns:1fr;gap:12px}
+  .step-card{padding:20px}
+
+  /* PRODUCTS */
+  .products-section{padding:30px 16px 50px}
+  .product-grid{grid-template-columns:1fr;gap:14px}
+
+  /* PRODUCT CARD */
+  .product-header{padding:16px 16px 0}
+  .product-body{padding:12px 16px}
+  .product-footer{padding:0 16px 16px}
+  .product-name{font-size:.95rem}
+  .buy-btn{padding:10px 18px;font-size:.85rem;min-height:40px}
+
+  /* QR SECTION */
+  .qr-section{padding:24px 16px 50px}
+  .qr-box{padding:24px 18px;border-radius:16px}
+  .qr-placeholder{width:200px;height:200px}
+  .qr-info{padding:12px 14px}
+  .qr-row{flex-direction:column;gap:2px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .qr-row:last-child{border-bottom:none}
+  .qr-row .lbl{font-size:.74rem}
+  .qr-row .val{font-size:.84rem}
+
+  /* CONTACT */
+  .contact-section{padding:30px 16px 50px}
+  .contact-grid{grid-template-columns:1fr;gap:12px}
+  .contact-btn{display:block;text-align:center;padding:12px}
+
+  /* CHAT WIDGET */
+  .chat-popup{width:calc(100vw - 32px);right:-8px;bottom:72px;border-radius:16px}
+  .chat-widget{bottom:16px;right:16px}
+  .chat-btn{width:52px;height:52px;font-size:1.25rem}
+
+  /* FLOAT ZALO */
+  .float-zalo{bottom:16px;left:16px;padding:10px 16px;font-size:.78rem}
+
+  /* NOTIF */
+  .notif{max-width:calc(100vw - 32px);left:16px;bottom:80px;font-size:.75rem}
+
+  /* MODAL - slide up from bottom on mobile */
+  .modal-overlay{padding:0;align-items:flex-end}
+  .modal{border-radius:20px 20px 0 0;max-height:92vh;width:100%;max-width:100%}
+  .modal-header{padding:20px 18px 0}
+  .modal-body{padding:16px 18px}
+  .modal-footer{padding:0 18px 28px}
+
+  /* FOOTER */
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  footer{padding:36px 16px 24px}
+
+  /* SECTION HEADER */
+  .section-header{margin-bottom:24px}
+  .section-header h2{font-size:1.35rem}
+  .section-header p{font-size:.82rem;padding:0 8px}
+}
+
+@media(max-width:480px){
+  /* HEADER */
+  .nav-btns .btn-outline{display:none}
+  .logo span{display:none}
+
+  /* HERO */
+  .hero{padding:80px 14px 44px}
+  .hero h1{font-size:1.5rem}
+  .hero-badge{font-size:.72rem;padding:5px 14px}
+
+  /* FILTER TABS - scrollable horizontal */
+  .filter-bar{margin-bottom:18px}
+  .filter-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;min-width:100%;padding-bottom:6px}
+  .filter-tab{white-space:nowrap;flex-shrink:0;padding:8px 14px;font-size:.78rem}
+
+  /* PRODUCT GRID - 2 columns */
+  .product-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .product-header{padding:12px 12px 0;gap:10px}
+  .product-icon{width:40px;height:40px;font-size:1.2rem;border-radius:10px}
+  .product-name{font-size:.82rem}
+  .product-tag{font-size:.62rem;padding:2px 6px}
+  .product-body{padding:10px 12px}
+  .product-desc{font-size:.74rem;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .product-features{display:none}
+  .product-footer{padding:0 12px 12px;flex-direction:column;align-items:flex-start;gap:8px}
+  .price-new{font-size:1rem}
+  .buy-btn{width:100%;text-align:center;padding:9px 10px;font-size:.78rem}
+  .product-card.hot::after,.product-card.new::after{font-size:.6rem;padding:2px 7px;top:8px;right:8px}
+
+  /* QR */
+  .qr-placeholder{width:170px;height:170px}
+
+  /* FOOTER */
+  .footer-grid{grid-template-columns:1fr}
+  .footer-col:nth-child(3){display:none}
+
+  /* MODAL */
+  .modal{max-height:95vh}
+  .full-btn{font-size:.88rem;padding:14px}
+}
+
+/* Touch device improvements */
+@media(hover:none){
+  .product-card:hover{transform:none;box-shadow:none;border-color:var(--border)}
+  .step-card:hover{transform:none;box-shadow:none}
+  .contact-card:hover{transform:none;box-shadow:none}
+  .buy-btn:active{transform:scale(.97);opacity:.85}
+  .btn-gold:active{opacity:.85;transform:none}
+  .filter-tab:active{opacity:.8}
+  .product-card:active{border-color:var(--border2);box-shadow:var(--shadow)}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">🏮 Cửa Hàng AI Mới Nhất <span>Lào Cai</span></a>
+    <nav class="nav">
+      <a href="#pricing">Sản phẩm</a>
+      <a href="#contact">Liên hệ</a>
+      <a href="#qr">Thanh toán</a>
+    </nav>
+    <div class="nav-btns">
+      <a href="https://zalo.me/0357534758" target="_blank" class="btn-outline">💬 Zalo</a>
+      <a href="#pricing" class="btn-gold">🛒 Mua ngay</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-badge"><span class="dot"></span> Cập nhật mới nhất 2025 · Hỗ trợ tận tình</div>
+  <h1>Bộ Công Cụ <span class="g">AI Chuyên Nghiệp</span><br/>Cho <span class="r">Creator & Developer</span></h1>
+  <p class="hero-sub">App tạo Prompt, AI render video chất lượng cao, Action Photoshop chuyên nghiệp. Tư vấn trực tiếp qua Zalo – hướng dẫn cài đặt chi tiết.</p>
+  <div class="hero-cta">
+    <a href="#pricing" class="btn-gold btn-big">🛒 Xem tất cả sản phẩm</a>
+    <a href="https://zalo.me/0357534758" target="_blank" class="btn-outline btn-big">💬 Tư vấn qua Zalo</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">App & Tool AI</div></div>
+    <div class="stat"><div class="stat-num">3 nhóm</div><div class="stat-label">Danh mục chuyên biệt</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Hỗ trợ cài đặt</div></div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps-section">
+  <div class="section-header">
+    <div class="section-tag">Cách mua hàng</div>
+    <h2>3 Bước Đơn Giản</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Chọn sản phẩm</h3>
+      <p>Duyệt qua các App AI, chọn đúng nhóm và công cụ phù hợp với nhu cầu sáng tạo của bạn.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Liên hệ Zalo tư vấn</h3>
+      <p>Nhắn tin Zalo <strong>0357534758</strong> để được tư vấn giá cả, gói phù hợp và thỏa thuận trước khi thanh toán.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Thanh toán & nhận hàng</h3>
+      <p>Quét mã QR chuyển khoản, sau đó được bàn giao và hướng dẫn cài đặt, sử dụng chi tiết.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr/></div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="pricing">
+  <div class="section-header">
+    <div class="section-tag">Sản phẩm</div>
+    <h2>🏮 Tất Cả App & Công Cụ AI</h2>
+    <p>Giá tham khảo — liên hệ Zalo để được tư vấn và báo giá chính xác</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all',this)">Tất cả</button>
+      <button class="filter-tab" onclick="filterProducts('prompt',this)">🎬 Tạo Prompt</button>
+      <button class="filter-tab" onclick="filterProducts('video',this)">🎥 AI Video</button>
+      <button class="filter-tab" onclick="filterProducts('photo',this)">🖼️ Photoshop</button>
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<div class="divider"><hr/></div>
+
+<!-- QR PAYMENT -->
+<section class="qr-section" id="qr">
+  <div class="section-header">
+    <div class="section-tag">Thanh toán</div>
+    <h2>💳 Quét QR Chuyển Khoản</h2>
+    <p>Sau khi thỏa thuận giá với chủ shop qua Zalo, quét mã QR để thanh toán nhanh chóng</p>
+  </div>
+  <div class="qr-box">
+    <div class="qr-title">📱 Mã QR Thanh Toán</div>
+    <div class="qr-sub">Vui lòng liên hệ Zalo <strong style="color:var(--gold)">0357534758</strong> để thỏa thuận giá trước khi chuyển khoản.<br/>Ghi nội dung chuyển khoản đúng tên App đã mua.</div>
+    <div class="qr-placeholder" style="border:none;background:transparent;">
+      <img
+        src="ANHQRCODEOK.png"
+        alt="Mã QR Thanh Toán"
+        style="width:100%;height:100%;border-radius:14px;object-fit:cover;"
+      />
+    </div>
+    <div class="qr-info">
+      <div class="qr-row"><span class="lbl">🏦 Ngân hàng</span><span class="val">BIDV</span></div>
+      <div class="qr-row"><span class="lbl">🔢 Số tài khoản</span><span class="val">10000070646222</span></div>
+      <div class="qr-row"><span class="lbl">👤 Chủ tài khoản</span><span class="val">CÔNG HẢI</span></div>
+      <div class="qr-row"><span class="lbl">📞 Zalo xác nhận</span><span class="val">0357534758</span></div>
+      <div class="qr-row"><span class="lbl">📍 Địa chỉ</span><span class="val">TP. Lào Cai, Tỉnh Lào Cai</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr/></div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <div class="section-tag">Hỗ trợ</div>
+    <h2>💬 Liên Hệ Chủ Shop</h2>
+    <p>Nhắn tin trực tiếp để được tư vấn, báo giá và hướng dẫn cài đặt chi tiết</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">💬</div>
+      <h3>Zalo Cá Nhân</h3>
+      <div class="sub">0357534758 — Công Hải</div>
+      <p>Kênh tư vấn nhanh nhất. Nhắn tin để hỏi giá, mua App và được hỗ trợ cài đặt.</p>
+      <a href="https://zalo.me/0357534758" class="contact-btn" target="_blank">NHẮN TIN ZALO NGAY</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <h3>Gọi Điện</h3>
+      <div class="sub">0357534758</div>
+      <p>Phù hợp khi cần trao đổi nhanh hoặc xử lý vấn đề kỹ thuật khẩn cấp.</p>
+      <a href="tel:0357534758" class="contact-btn outline">GỌI NGAY</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3>Địa Chỉ</h3>
+      <div class="sub">Thành Phố Lào Cai, Tỉnh Lào Cai</div>
+      <p>Chủ cửa hàng: <strong style="color:var(--gold)">Công Hải</strong><br/>Tư vấn và hỗ trợ cài đặt trực tiếp tại địa phương.</p>
+      <a href="#contact" class="contact-btn outline">XEM BẢN ĐỒ</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🔧</div>
+      <h3>Hỗ Trợ Kỹ Thuật</h3>
+      <div class="sub">Cài đặt & sử dụng</div>
+      <p>Được hướng dẫn cài đặt, cấu hình và sử dụng chi tiết từng App sau khi mua hàng.</p>
+      <a href="https://zalo.me/0357534758" class="contact-btn" target="_blank">YÊU CẦU HỖ TRỢ</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">🏮 Cửa Hàng AI Mới Nhất</a>
+        <p>Cung cấp App AI tạo Prompt, công cụ render video chất lượng cao và Action Photoshop chuyên nghiệp. Chủ shop: <strong style="color:var(--gold)">Công Hải</strong> — TP. Lào Cai.</p>
+        <div class="footer-tags">
+          <span class="footer-tag">✅ Hỗ trợ cài đặt</span>
+          <span class="footer-tag">⚡ Tư vấn nhanh</span>
+          <span class="footer-tag">🔧 Hướng dẫn chi tiết</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>App AI</h4>
+        <ul>
+          <li><a href="#pricing">App Tạo Prompt</a></li>
+          <li><a href="#pricing">AI Render Video</a></li>
+          <li><a href="#pricing">Action Photoshop</a></li>
+          <li><a href="#pricing">Combo Deal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ Trợ</h4>
+        <ul>
+          <li><a href="https://zalo.me/0357534758">Zalo: 0357534758</a></li>
+          <li><a href="tel:0357534758">Gọi điện trực tiếp</a></li>
+          <li><a href="#qr">Thanh toán QR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Cam Kết</h4>
+        <ul>
+          <li><span>◆ Tư vấn trước khi mua</span></li>
+          <li><span>◆ Hướng dẫn cài đặt tận tâm</span></li>
+          <li><span>◆ Hỗ trợ kỹ thuật sau bán</span></li>
+          <li><span>◆ Giá thỏa thuận minh bạch</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Cửa Hàng AI Mới Nhất — Chủ shop: Công Hải | TP. Lào Cai, Tỉnh Lào Cai | Zalo: 0357534758</div>
+  </div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget">
+  <div class="chat-popup" id="chatPopup">
+    <div class="chat-head">
+      <div class="chat-avatar">🏮</div>
+      <div class="info">
+        <strong>Công Hải — AI Store</strong>
+        <span>Đang hoạt động</span>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg bot">Xin chào! 👋 Tôi là Công Hải, chủ cửa hàng AI tại Lào Cai. Bạn muốn hỏi về App nào?</div>
+      <div class="msg bot">Bạn có thể nhắn tin tại đây hoặc liên hệ trực tiếp qua Zalo <strong>0357534758</strong> để được tư vấn chi tiết nhé!</div>
+    </div>
+    <div class="chat-shortcuts">
+      <span class="shortcut" onclick="sendShortcut('Hỏi giá App Prompt')">Hỏi giá App Prompt</span>
+      <span class="shortcut" onclick="sendShortcut('App AI Video giá bao nhiêu?')">Hỏi giá AI Video</span>
+      <span class="shortcut" onclick="sendShortcut('Action Photoshop có những gì?')">Action Photoshop</span>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Nhắn tin..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+      <button class="chat-send" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Chat với shop">💬</button>
+</div>
+
+<!-- FLOAT ZALO -->
+<button class="float-zalo" onclick="window.open('https://zalo.me/0357534758','_blank')">
+  💬 Zalo: 0357534758
+</button>
+
+<!-- NOTIF -->
+<div class="notif" id="notif">
+  <div class="notif-avatar">👤</div>
+  <div><strong id="notifName" style="color:var(--gold);display:block;font-size:.8rem"></strong><span id="notifMsg" style="color:var(--text2)"></span><br/><span id="notifTime" style="color:var(--text3);font-size:.7rem"></span></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-icon" id="modalIcon">🤖</div>
+      <div>
+        <div class="modal-title" id="modalTitle">Chi tiết sản phẩm</div>
+        <div class="modal-sub" id="modalSub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+// ====== DATA ======
+const products = [
+  // NHÓM I: App Tạo Prompt
+  {id:'p01',name:'Chèn phụ đề video',icon:'🎬',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'App chuyên dụng chèn phụ đề vào video, hiệu ứng chữ chạy karaoke cực đẹp, đồng bộ chính xác.',
+   color:'linear-gradient(135deg,#667eea,#764ba2)',
+   features:['Chèn phụ đề tự động','Hiệu ứng chữ chạy karaoke','Đồng bộ âm thanh','Xuất nhiều định dạng'],
+   price:150000,oldPrice:250000},
+  {id:'p02',name:'Chèn phụ đề & lồng tiếng',icon:'🎙️',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Chèn phụ đề và lồng tiếng chuyên nghiệp cho video trắng (silent video), đa ngôn ngữ.',
+   color:'linear-gradient(135deg,#f093fb,#f5576c)',
+   features:['Lồng tiếng đa ngôn ngữ','Phụ đề tự động sync','Video trắng chuyên dụng','AI voice synthesis'],
+   price:150000,oldPrice:250000},
+  {id:'p03',name:'Tạo ảnh Storyboard',icon:'🎨',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Tạo ảnh storyboard chuyên nghiệp từ kịch bản. Phân cảnh rõ ràng, dễ sử dụng cho AI video.',
+   color:'linear-gradient(135deg,#43e97b,#38f9d7)',
+   features:['Tạo storyboard từ script','Phân cảnh chi tiết','Xuất nhiều style ảnh','Tích hợp AI image gen'],
+   price:150000,oldPrice:250000},
+  {id:'p04',name:'SEO kênh mới',icon:'📈',tag:'App Tạo Prompt',cat:'prompt',hot:true,new:false,
+   desc:'SEO một kênh mới với tiêu đề bất kỳ. Tối ưu tags, mô tả, thumbnail để tăng tương tác ngay từ đầu.',
+   color:'linear-gradient(135deg,#fa709a,#fee140)',
+   features:['Nghiên cứu từ khóa','Tối ưu tiêu đề & mô tả','Đề xuất tags','Chiến lược kênh mới'],
+   price:150000,oldPrice:250000},
+  {id:'p05',name:'SEO video song ngữ Anh-Việt',icon:'🌐',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'SEO chuyên biệt cho video song ngữ Anh-Việt. Tiếp cận khán giả hai thị trường cùng lúc.',
+   color:'linear-gradient(135deg,#4facfe,#00f2fe)',
+   features:['Tối ưu song ngữ','Keyword tiếng Anh & Việt','Phân tích đối thủ','Tăng reach quốc tế'],
+   price:150000,oldPrice:250000},
+  {id:'p06',name:'Sao chép kênh đối thủ',icon:'🔍',tag:'App Tạo Prompt',cat:'prompt',hot:true,new:false,
+   desc:'Phân tích và sao chép chiến lược của kênh đối thủ thành công. Học hỏi từ top kênh trong ngành.',
+   color:'linear-gradient(135deg,#a18cd1,#fbc2eb)',
+   features:['Phân tích kênh đối thủ','Sao chép cấu trúc nội dung','Chiến lược tương tự','Tự động hóa quy trình'],
+   price:150000,oldPrice:250000},
+  {id:'p07',name:'Tạo Ảnh + Kịch Bản + Prompt',icon:'✍️',tag:'App Tạo Prompt',cat:'prompt',hot:true,new:false,
+   desc:'Combo mạnh: tạo ảnh minh họa, viết kịch bản và sinh Prompt AI hoàn chỉnh trong một luồng.',
+   color:'linear-gradient(135deg,#f5c842,#e8a820)',
+   features:['Tạo ảnh minh họa','Viết kịch bản tự động','Sinh Prompt AI','Workflow hoàn chỉnh'],
+   price:200000,oldPrice:350000},
+  {id:'p08',name:'X-Quang Ray',icon:'🔬',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:true,
+   desc:'App tạo nội dung chuyên đề X-quang, y khoa hình ảnh. Tạo prompt và ảnh chuyên ngành y tế.',
+   color:'linear-gradient(135deg,#0f2027,#2c5364)',
+   features:['Nội dung y khoa chuyên sâu','Prompt X-quang chính xác','Ảnh minh họa y tế','Phù hợp kênh sức khỏe'],
+   price:150000,oldPrice:250000},
+  {id:'p09',name:'Vật lý rút gọn',icon:'⚛️',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Tạo nội dung giải thích vật lý theo dạng rút gọn, dễ hiểu. Phù hợp kênh giáo dục & khoa học.',
+   color:'linear-gradient(135deg,#1a1a2e,#16213e)',
+   features:['Giải thích vật lý đơn giản','Prompt nội dung giáo dục','Ảnh minh họa khoa học','Kịch bản ngắn gọn súc tích'],
+   price:150000,oldPrice:250000},
+  {id:'p10',name:'Thumbnail + Tiêu đề video',icon:'🖼️',tag:'App Tạo Prompt',cat:'prompt',hot:true,new:false,
+   desc:'Tạo thumbnail bắt mắt và tiêu đề video thu hút. Tối ưu CTR cho kênh YouTube, TikTok.',
+   color:'linear-gradient(135deg,#e03c2f,#b52e24)',
+   features:['Thumbnail viral','Tiêu đề A/B testing','Phân tích CTR','Đa nền tảng hỗ trợ'],
+   price:150000,oldPrice:250000},
+  {id:'p11',name:'Thần thoại quốc tế',icon:'🏛️',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Bộ Prompt tạo nội dung thần thoại nổi tiếng quốc tế chọn lọc. Câu chuyện thú vị, hình ảnh đẹp.',
+   color:'linear-gradient(135deg,#8B4513,#D2691E)',
+   features:['Thần thoại Hy Lạp, Norse, Á Đông','Kịch bản sinh động','Ảnh AI phong cách cổ điển','Phù hợp kênh lịch sử'],
+   price:150000,oldPrice:250000},
+  {id:'p12',name:'Nghệ nhân',icon:'🎭',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Tạo nội dung tôn vinh nghệ nhân, làng nghề truyền thống. Phù hợp kênh văn hóa dân tộc.',
+   color:'linear-gradient(135deg,#c94b4b,#4b134f)',
+   features:['Nội dung làng nghề','Câu chuyện nghệ nhân','Ảnh phong cách dân tộc','Kịch bản cảm xúc'],
+   price:150000,oldPrice:250000},
+  {id:'p13',name:'Hài POV',icon:'😄',tag:'App Tạo Prompt',cat:'prompt',hot:true,new:false,
+   desc:'App tạo kịch bản hài hước theo góc nhìn POV (Point of View). Viral TikTok, Shorts cực dễ.',
+   color:'linear-gradient(135deg,#f7971e,#ffd200)',
+   features:['Kịch bản hài POV','Trending topic','Tự động viral hook','Ngắn gọn súc tích'],
+   price:150000,oldPrice:250000},
+  {id:'p14',name:'Hài Y khoa',icon:'🏥',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Tạo nội dung hài hước về y khoa, sức khỏe. Vừa vui vẻ vừa giáo dục, phù hợp kênh sức khỏe.',
+   color:'linear-gradient(135deg,#56ab2f,#a8e063)',
+   features:['Hài y khoa sáng tạo','Nội dung giáo dục vui','Prompt ảnh y tế','Kịch bản nhiều dạng'],
+   price:150000,oldPrice:250000},
+  {id:'p15',name:'Đồng nhất nhân vật',icon:'🧑‍🎨',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:true,
+   desc:'Giữ nhân vật nhất quán xuyên suốt nhiều cảnh, nhiều video. Giải quyết vấn đề face consistency.',
+   color:'linear-gradient(135deg,#8e2de2,#4a00e0)',
+   features:['Face consistency AI','Nhân vật xuyên suốt','Prompt seed cố định','Đồng nhất phong cách'],
+   price:200000,oldPrice:350000},
+  {id:'p16',name:'Chuyên đề cứu hộ',icon:'🚑',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Tạo nội dung chuyên đề cứu hộ, cứu nạn. Kịch bản hành động, ảnh minh họa chuyên nghiệp.',
+   color:'linear-gradient(135deg,#e43c00,#ff8c00)',
+   features:['Kịch bản cứu hộ kịch tính','Ảnh minh họa cứu nạn','Prompt đa cảnh','Phù hợp kênh action'],
+   price:150000,oldPrice:250000},
+  {id:'p17',name:'Tạo Poster',icon:'📌',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Tạo Poster quảng cáo, thông báo, sự kiện chuyên nghiệp với AI. Đa phong cách, đa mục đích.',
+   color:'linear-gradient(135deg,#1e3c72,#2a5298)',
+   features:['Poster đa phong cách','Tự động layout đẹp','Nhiều kích thước','Xuất chất lượng cao'],
+   price:150000,oldPrice:250000},
+  {id:'p18',name:'Tạo Áp phích',icon:'📋',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:false,
+   desc:'Tạo Áp phích (billboard, banner) ngoài trời và online. Thiết kế bắt mắt, in ấn được ngay.',
+   color:'linear-gradient(135deg,#642B73,#C6426E)',
+   features:['Áp phích khổ lớn','Phù hợp in ấn ngoài trời','Prompt thiết kế chuyên sâu','Nhiều tỷ lệ khổ'],
+   price:150000,oldPrice:250000},
+  {id:'p19',name:'Kịch bản Seedance 2.0',icon:'🎞️',tag:'App Tạo Prompt',cat:'prompt',hot:false,new:true,
+   desc:'Tạo kịch bản chuyên biệt được tối ưu cho Seedance 2.0. Prompt đúng cú pháp, render đẹp nhất.',
+   color:'linear-gradient(135deg,#134E5E,#71B280)',
+   features:['Prompt chuẩn Seedance 2.0','Tối ưu cú pháp AI video','Kịch bản từng cảnh','Chất lượng render cao nhất'],
+   price:200000,oldPrice:350000},
+
+  // NHÓM II: AI Video
+  {id:'v01',name:'Veo 3 MAX',icon:'🎥',tag:'AI Render Video',cat:'video',hot:true,new:true,
+   desc:'Google Veo 3 MAX – AI render video đỉnh cao nhất hiện tại. Chất lượng điện ảnh, âm thanh tích hợp.',
+   color:'linear-gradient(135deg,#1a73e8,#0052cc)',
+   features:['Chất lượng điện ảnh 4K','Âm thanh tích hợp','Vật lý chuyển động thực tế','Hỗ trợ prompt tiếng Việt'],
+   price:300000,oldPrice:500000},
+  {id:'v02',name:'Kling 3.1',icon:'🌀',tag:'AI Render Video',cat:'video',hot:true,new:true,
+   desc:'Kling AI 3.1 mới nhất – chuyển động mượt mà, nhân vật nhất quán, video chất lượng cao.',
+   color:'linear-gradient(135deg,#ff6b6b,#ee5a24)',
+   features:['Kling 3.1 mới nhất','Chuyển động siêu mượt','Nhân vật nhất quán','Render nhanh'],
+   price:250000,oldPrice:420000},
+  {id:'v03',name:'Sora 2.0',icon:'🌠',tag:'AI Render Video',cat:'video',hot:true,new:true,
+   desc:'OpenAI Sora 2.0 – tạo video từ text và ảnh. Hiểu ngôn ngữ sâu, chất lượng cinematic.',
+   color:'linear-gradient(135deg,#2d3436,#636e72)',
+   features:['Text-to-video đỉnh cao','Image-to-video','Hiểu prompt phức tạp','Chất lượng cinematic'],
+   price:280000,oldPrice:450000},
+  {id:'v04',name:'Storyboard 4 cảnh x 8s',icon:'🎬',tag:'AI Render Video',cat:'video',hot:false,new:false,
+   desc:'Tạo video storyboard 4 cảnh, mỗi cảnh 8 giây. Hoàn chỉnh từ kịch bản đến video.',
+   color:'linear-gradient(135deg,#f7971e,#ffd200)',
+   features:['4 cảnh mỗi 8 giây','Storyboard hoàn chỉnh','Nhất quán phong cách','Kịch bản + render liền mạch'],
+   price:300000,oldPrice:500000},
+  {id:'v05',name:'KIM BẤT HOÁN',icon:'👑',tag:'AI Render Video',cat:'video',hot:true,new:false,
+   desc:'Tổng hợp các AI render video tốt nhất, lựa chọn tự động AI phù hợp nhất cho từng cảnh quay.',
+   color:'linear-gradient(135deg,#f5c842,#e8a820)',
+   features:['Tổng hợp đa AI platform','Tự động chọn AI tốt nhất','Chất lượng tối ưu mỗi cảnh','Siêu tiết kiệm chi phí'],
+   price:400000,oldPrice:700000},
+  {id:'v06',name:'VIÊN NGỌC VÔ GIÁ',icon:'💎',tag:'AI Render Video',cat:'video',hot:true,new:false,
+   desc:'Tổng hợp AI render video cao cấp nhất. Kết quả luôn xuất sắc, phù hợp dự án quan trọng.',
+   color:'linear-gradient(135deg,#a8edea,#fed6e3)',
+   features:['AI render cao cấp','Chất lượng không thể phàn nàn','Đầu ra điện ảnh','Phù hợp dự án premium'],
+   price:450000,oldPrice:800000},
+  {id:'v07',name:'RunWay Gen Kim Cương Đỏ',icon:'🔴',tag:'AI Render Video',cat:'video',hot:false,new:false,
+   desc:'RunWay Gen – tổng hợp AI render video cao cấp. Hiệu ứng đặc biệt, chuyển cảnh đẹp.',
+   color:'linear-gradient(135deg,#c0392b,#8e44ad)',
+   features:['RunWay Gen tích hợp','Hiệu ứng đặc biệt','Chuyển cảnh mượt','Tổng hợp AI chọn lọc'],
+   price:350000,oldPrice:600000},
+  {id:'v08',name:'Tích hợp AI Mới',icon:'🔄',tag:'AI Render Video',cat:'video',hot:false,new:true,
+   desc:'Luôn cập nhật và tích hợp các AI video mới nhất vừa ra mắt. Trải nghiệm công nghệ trước mọi người.',
+   color:'linear-gradient(135deg,#1e3c72,#2a5298)',
+   features:['Cập nhật AI mới liên tục','Trải nghiệm sớm nhất','Đa nền tảng','Hỗ trợ tích hợp'],
+   price:300000,oldPrice:500000},
+  {id:'v09',name:'Seedance 2.0',icon:'🌱',tag:'AI Render Video',cat:'video',hot:true,new:true,
+   desc:'Seedance 2.0 – AI render video tốt nhất hiện nay cho nội dung sáng tạo người Việt.',
+   color:'linear-gradient(135deg,#134E5E,#71B280)',
+   features:['Seedance 2.0 phiên bản mới nhất','Tốt nhất cho creator Việt','Prompt tiếng Việt chuẩn','Render cực nhanh'],
+   price:280000,oldPrice:450000},
+  {id:'v10',name:'Siêu AI Tổng Hợp',icon:'🚀',tag:'AI Render Video',cat:'video',hot:true,new:true,
+   desc:'Tổng hợp: Omni + Seedance + Kling + Sora và nhiều hơn nữa. Chất lượng video tốt nhất tuyệt đối.',
+   color:'linear-gradient(135deg,#f5c842,#e03c2f)',
+   features:['Omni + Seedance + Kling + Sora','Chất lượng tốt nhất tuyệt đối','Tự động tối ưu AI','Dành cho dự án đỉnh cao'],
+   price:500000,oldPrice:900000},
+
+  // NHÓM III: Action Photoshop
+  {id:'a01',name:'Sắc nét ảnh + Mịn da',icon:'✨',tag:'Action Photoshop',cat:'photo',hot:true,new:false,
+   desc:'Action 1-click: làm sắc nét ảnh đồng thời làm mịn da hoàn hảo. Kết quả chuyên nghiệp tức thì.',
+   color:'linear-gradient(135deg,#f093fb,#f5576c)',
+   features:['Sắc nét thông minh','Mịn da tự nhiên','1-click xử lý','Giữ chi tiết da'],
+   price:80000,oldPrice:150000},
+  {id:'a02',name:'Chỉnh màu 1 click',icon:'🎨',tag:'Action Photoshop',cat:'photo',hot:true,new:false,
+   desc:'Bộ Action chỉnh màu đa phong cách chỉ 1 click. Màu điện ảnh, vintage, tươi sáng, drama...',
+   color:'linear-gradient(135deg,#43e97b,#38f9d7)',
+   features:['Đa phong cách màu sắc','1-click chỉnh màu','Màu điện ảnh chuyên nghiệp','Tương thích mọi ảnh'],
+   price:80000,oldPrice:150000},
+  {id:'a03',name:'Sửa các loại da bị lỗi',icon:'🩺',tag:'Action Photoshop',cat:'photo',hot:false,new:false,
+   desc:'Action xử lý da bị lỗi: mụn, thâm, đốm nâu, bóng dầu, đỏ da. Phục hồi làn da hoàn hảo.',
+   color:'linear-gradient(135deg,#fa709a,#fee140)',
+   features:['Xóa mụn & thâm','Trị đốm nâu & đỏ da','Kiểm soát bóng dầu','Kết quả tự nhiên'],
+   price:80000,oldPrice:150000},
+  {id:'a04',name:'Xóa bụi bẩn ảnh cũ',icon:'🗂️',tag:'Action Photoshop',cat:'photo',hot:false,new:false,
+   desc:'Phục hồi ảnh cũ: xóa bụi bẩn, vết xước, ố vàng. Hồi sinh ảnh ký ức gia đình hoàn hảo.',
+   color:'linear-gradient(135deg,#8e9eab,#eef2f3)',
+   features:['Xóa bụi & vết xước','Khử ố vàng','Phục hồi màu sắc','Ảnh cũ như mới'],
+   price:80000,oldPrice:150000},
+  {id:'a05',name:'Xóa lang ben',icon:'💊',tag:'Action Photoshop',cat:'photo',hot:false,new:false,
+   desc:'Action chuyên xử lý lang ben, đốm trắng trên da. Tái tạo màu da đồng đều tự nhiên.',
+   color:'linear-gradient(135deg,#56ab2f,#a8e063)',
+   features:['Xóa lang ben hiệu quả','Tái tạo màu da','Kết quả tự nhiên','Dễ sử dụng'],
+   price:80000,oldPrice:150000},
+  {id:'a06',name:'Nâng cấp Ảnh lên 4K',icon:'🔭',tag:'Action Photoshop',cat:'photo',hot:true,new:false,
+   desc:'Nâng cấp độ phân giải ảnh lên 4K siêu nét. Giữ nguyên chi tiết, tăng gấp 4 lần chất lượng.',
+   color:'linear-gradient(135deg,#1a1a2e,#16213e)',
+   features:['Upscale lên 4K','Giữ chi tiết sắc nét','AI-powered upscaling','Không mờ hay nhiễu'],
+   price:100000,oldPrice:180000},
+];
+
+let filtered=[...products];
+
+function renderProducts(list){
+  const grid=document.getElementById('productGrid');
+  grid.innerHTML=list.map(p=>`
+    <div class="product-card${p.hot?' hot':''}${p.new?' new':''}" onclick="openModal('${p.id}')">
+      <div class="product-header">
+        <div class="product-icon" style="background:${p.color}">${p.icon}</div>
+        <div>
+          <div class="product-name">${p.name}</div>
+          <span class="product-tag">${p.tag}</span>
+        </div>
+      </div>
+      <div class="product-body">
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-features">
+          ${p.features.map(f=>`<div class="feature">${f}</div>`).join('')}
+        </div>
+      </div>
+      <div class="product-footer">
+        <div>
+          <div class="price-old">${fmt(p.oldPrice)}</div>
+          <div class="price-new">${fmt(p.price)}</div>
+          <div class="price-period">Giá tham khảo</div>
+        </div>
+        <button class="buy-btn">Hỏi mua →</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterProducts(cat,el){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  filtered=cat==='all'?[...products]:products.filter(p=>p.cat===cat);
+  renderProducts(filtered);
+}
+
+function fmt(n){return n.toLocaleString('vi-VN')+'₫'}
+
+let currentProduct=null;
+
+function openModal(id){
+  currentProduct=products.find(p=>p.id===id);
+  document.getElementById('modalIcon').textContent=currentProduct.icon;
+  document.getElementById('modalTitle').textContent=currentProduct.name;
+  document.getElementById('modalSub').textContent=currentProduct.tag;
+  document.getElementById('modalBody').innerHTML=`
+    <div style="background:var(--dark3);border-radius:10px;padding:14px;margin-bottom:16px;border:1px solid var(--border)">
+      <div style="font-size:.82rem;color:var(--text2);line-height:1.65;margin-bottom:12px">${currentProduct.desc}</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${currentProduct.features.map(f=>`<div class="feature">${f}</div>`).join('')}
+      </div>
+    </div>
+    <div style="background:var(--dark3);border-radius:10px;padding:13px;border:1px solid var(--border);margin-bottom:14px">
+      <div class="order-row"><span>💰 Giá tham khảo</span><span style="color:var(--gold);font-weight:900;font-family:'Baloo 2',cursive">${fmt(currentProduct.price)}</span></div>
+      <div class="order-row"><span>📝 Giá gốc</span><span style="text-decoration:line-through;color:var(--text3)">${fmt(currentProduct.oldPrice)}</span></div>
+    </div>
+    <div style="background:rgba(245,200,66,.07);border:1px solid var(--border2);border-radius:10px;padding:13px;font-size:.8rem;color:var(--text2);line-height:1.6">
+      ⚠️ <strong style="color:var(--gold)">Lưu ý:</strong> Đây là giá tham khảo. Vui lòng liên hệ Zalo <strong style="color:var(--gold)">0357534758</strong> (Công Hải) để được tư vấn giá chính xác và hướng dẫn cài đặt chi tiết trước khi thanh toán.
+    </div>`;
+  document.getElementById('modalFooter').innerHTML=`
+    <a href="https://zalo.me/0357534758" target="_blank" class="full-btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">💬 Liên hệ Zalo để mua</a>
+    <button onclick="closeModalBtn()" class="back-btn">Đóng</button>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModalBtn(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalBtn()}
+
+// CHAT
+let chatOpen=false;
+const botReplies=[
+  'Bạn hỏi về App nào vậy? Tôi sẽ tư vấn chi tiết nhé! 😊',
+  'Giá cả thỏa thuận qua Zalo nhé bạn. Nhắn tin trực tiếp cho tôi qua Zalo 0357534758!',
+  'Tôi sẽ hỗ trợ cài đặt và hướng dẫn sử dụng chi tiết sau khi bạn mua. Yên tâm nhé!',
+  'App này đang rất được ưa chuộng đó. Bạn có muốn tôi giải thích thêm không?',
+  'Cảm ơn bạn đã quan tâm! Liên hệ Zalo 0357534758 để chốt giá tốt nhé 🔥',
+];
+let replyIdx=0;
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  const popup=document.getElementById('chatPopup');
+  if(chatOpen)popup.classList.add('open');
+  else popup.classList.remove('open');
+}
+
+function sendMsg(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text)return;
+  addMsg(text,'user');
+  input.value='';
+  setTimeout(()=>addMsg(botReplies[replyIdx%botReplies.length],'bot'),800);
+  replyIdx++;
+}
+
+function sendShortcut(text){
+  addMsg(text,'user');
+  setTimeout(()=>addMsg(botReplies[replyIdx%botReplies.length],'bot'),700);
+  replyIdx++;
+}
+
+function addMsg(text,type){
+  const msgs=document.getElementById('chatMsgs');
+  const div=document.createElement('div');
+  div.className=`msg ${type}`;
+  div.innerHTML=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// NOTIFICATIONS
+const notifData=[
+  {name:'Minh Tuấn',msg:' vừa hỏi mua App <strong>Veo 3 MAX</strong>',time:'2 phút trước'},
+  {name:'Hải Đăng',msg:' vừa mua <strong>Tạo Ảnh + Kịch Bản</strong>',time:'5 phút trước'},
+  {name:'Thu Hà',msg:' vừa mua <strong>Seedance 2.0</strong>',time:'8 phút trước'},
+  {name:'Văn Nam',msg:' vừa hỏi giá <strong>Siêu AI Tổng Hợp</strong>',time:'11 phút trước'},
+  {name:'Quỳnh Anh',msg:' vừa mua <strong>Action Photoshop 4K</strong>',time:'15 phút trước'},
+  {name:'Bảo Long',msg:' vừa mua <strong>Kling 3.1</strong>',time:'20 phút trước'},
+];
+let ni=0;
+function showNotif(){
+  const n=notifData[ni%notifData.length];
+  document.getElementById('notifName').textContent=n.name;
+  document.getElementById('notifMsg').innerHTML=n.msg;
+  document.getElementById('notifTime').textContent=n.time;
+  const el=document.getElementById('notif');
+  el.style.display='flex';
+  setTimeout(()=>el.style.display='none',4500);
+  ni++;
+}
+setTimeout(()=>{showNotif();setInterval(showNotif,9000)},4000);
+
+renderProducts(products);
+</script>
+</body>
+</html>
